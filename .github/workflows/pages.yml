@@ -1,4 +1,4 @@
-name: Deploy Lynxora to GitHub Pages
+name: Deploy LYNXORA to GitHub Pages
 
 on:
   push:
@@ -25,13 +25,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Assemble static site
         run: |
+          test -s site/index.html
           mkdir -p dist
-          cp index.html dist/index.html
-          cp -R public/. dist/
+          cp -R site/. dist/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Deploy
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
