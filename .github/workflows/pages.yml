@@ -25,9 +25,10 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Assemble static site
         run: |
-          test -s site/index.html
+          test -s index.html
           mkdir -p dist
-          cp -R site/. dist/
+          cp index.html dist/index.html
+          if [ -d public ]; then cp -R public/. dist/; fi
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
